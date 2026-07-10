@@ -1,0 +1,166 @@
+<svg viewBox="0 0 1060 720" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <style>
+    .ink{fill:#1f2a3a}
+    .muted{fill:#6b7a8d}
+    .panel{fill:#f4f7fb;stroke:#34506e;stroke-width:2}
+    .white{fill:#ffffff;stroke:#34506e;stroke-width:1.5}
+    .w5v{stroke:#c0392b;stroke-width:2.5;fill:none}
+    .wgnd{stroke:#111111;stroke-width:2.5;fill:none}
+    .wsig{stroke:#1e6fe0;stroke-width:2.5;fill:none}
+    .wac{stroke:#5a6b7d;stroke-width:2;fill:none;stroke-dasharray:1 0}
+    .wifi{stroke:#1e6fe0;stroke-width:2;fill:none;stroke-dasharray:5 4}
+    .lbl{font-size:13px}
+    .mono{font-family:'DejaVu Sans Mono',ui-monospace,monospace;font-size:12px}
+    .h{font-size:13px;font-weight:700}
+    .sm{font-size:11px}
+  </style>
+
+  <rect x="0" y="0" width="1060" height="720" fill="#ffffff"/>
+  <text x="30" y="34" class="ink" font-size="20" font-weight="700">Power Outage Monitor — System Wiring</text>
+  <text x="30" y="54" class="muted sm" font-size="12">ESP32-C3 Super Mini · APC Back-UPS Pro 1500 (BR1500G) · Gmail email alert</text>
+
+  <!-- ================= Wi-Fi flow across the top ================= -->
+  <g>
+    <path class="wifi" d="M 895 300 C 940 220, 700 150, 640 108"/>
+    <text x="905" y="250" class="muted sm">Wi-Fi</text>
+    <rect x="560" y="86" width="70" height="34" rx="6" class="white"/>
+    <text x="595" y="107" class="ink sm" text-anchor="middle">Router</text>
+    <path class="wifi" d="M 560 103 H 500"/>
+    <rect x="410" y="86" width="90" height="34" rx="6" class="white"/>
+    <text x="455" y="107" class="ink sm" text-anchor="middle">Internet</text>
+    <path class="wifi" d="M 410 103 H 350"/>
+    <rect x="240" y="86" width="110" height="34" rx="6" class="white"/>
+    <text x="295" y="100" class="ink sm" text-anchor="middle">Gmail SMTP</text>
+    <text x="295" y="114" class="muted sm" text-anchor="middle">smtp.gmail.com:465</text>
+    <path class="wifi" d="M 240 103 H 175"/>
+    <rect x="60" y="86" width="115" height="34" rx="6" class="white"/>
+    <text x="117" y="107" class="ink sm" text-anchor="middle">your inbox ✉</text>
+    <text x="60" y="140" class="muted sm">Email is sent only after power + Wi-Fi return (deferred).</text>
+  </g>
+
+  <!-- ================= UPS ================= -->
+  <rect x="40" y="200" width="190" height="380" rx="8" class="panel"/>
+  <text x="135" y="224" class="h ink" text-anchor="middle">APC BR1500G</text>
+  <text x="135" y="240" class="muted sm" text-anchor="middle">UPS</text>
+
+  <!-- Battery backup outlet -->
+  <rect x="62" y="260" width="146" height="92" rx="6" class="white"/>
+  <text x="135" y="282" class="h ink" text-anchor="middle">BATTERY BACKUP</text>
+  <text x="135" y="298" class="muted sm" text-anchor="middle">stays live in an outage</text>
+  <g transform="translate(105,312)">
+    <rect x="0" y="0" width="60" height="30" rx="4" fill="#e8eef5" stroke="#34506e"/>
+    <rect x="14" y="6" width="5" height="14" fill="#34506e"/>
+    <rect x="41" y="6" width="5" height="14" fill="#34506e"/>
+    <circle cx="30" cy="24" r="2.5" fill="#34506e"/>
+  </g>
+
+  <!-- Surge only outlet -->
+  <rect x="62" y="470" width="146" height="92" rx="6" class="white"/>
+  <text x="135" y="492" class="h ink" text-anchor="middle">SURGE ONLY</text>
+  <text x="135" y="508" class="muted sm" text-anchor="middle">DIES when mains drops</text>
+  <g transform="translate(105,522)">
+    <rect x="0" y="0" width="60" height="30" rx="4" fill="#e8eef5" stroke="#34506e"/>
+    <rect x="14" y="6" width="5" height="14" fill="#34506e"/>
+    <rect x="41" y="6" width="5" height="14" fill="#34506e"/>
+    <circle cx="30" cy="24" r="2.5" fill="#34506e"/>
+  </g>
+
+  <!-- ================= Charger A ================= -->
+  <rect x="300" y="278" width="132" height="58" rx="6" class="panel"/>
+  <text x="366" y="301" class="h ink" text-anchor="middle">Charger A</text>
+  <text x="366" y="318" class="muted sm" text-anchor="middle">5 V USB · POWER</text>
+  <path class="wac" d="M 208 306 H 300"/>
+  <text x="245" y="299" class="muted sm">AC</text>
+
+  <!-- ================= Charger B ================= -->
+  <rect x="300" y="488" width="132" height="58" rx="6" class="panel"/>
+  <text x="366" y="511" class="h ink" text-anchor="middle">Charger B</text>
+  <text x="366" y="528" class="muted sm" text-anchor="middle">5 V USB · SENSOR</text>
+  <path class="wac" d="M 208 516 H 300"/>
+  <text x="245" y="509" class="muted sm">AC</text>
+
+  <!-- ================= ESP32 ================= -->
+  <rect x="780" y="300" width="230" height="240" rx="8" class="panel"/>
+  <text x="895" y="330" class="h ink" text-anchor="middle">ESP32-C3</text>
+  <text x="895" y="347" class="muted sm" text-anchor="middle">Super Mini</text>
+  <!-- antenna -->
+  <path class="wsig" d="M 895 300 v -14 l 8 6 l -16 8 l 16 8" transform="translate(0,-2)"/>
+  <!-- LED -->
+  <circle cx="975" cy="372" r="7" fill="#ffd24d" stroke="#b8860b"/>
+  <text x="963" y="396" class="mono" text-anchor="end">LED</text>
+  <text x="963" y="410" class="muted sm" text-anchor="end">GPIO8</text>
+  <!-- USB port note -->
+  <rect x="880" y="512" width="30" height="16" rx="2" fill="#e8eef5" stroke="#34506e"/>
+  <text x="895" y="537" class="muted sm" text-anchor="middle">USB</text>
+
+  <!-- pins (left edge) -->
+  <g class="mono ink">
+    <rect x="772" y="360" width="8" height="8" fill="#34506e"/><text x="792" y="368">5V</text>
+    <rect x="772" y="410" width="8" height="8" fill="#34506e"/><text x="792" y="418">GND</text>
+    <rect x="772" y="452" width="8" height="8" fill="#34506e"/><text x="792" y="460">GPIO3 (SENSE)</text>
+  </g>
+
+  <!-- ================= Power from Charger A ================= -->
+  <!-- +5V red -->
+  <path class="w5v" d="M 432 292 H 745 V 364 H 772"/>
+  <text x="520" y="285" class="ink sm" fill="#c0392b">+5 V</text>
+  <!-- Charger A GND to rail -->
+  <path class="wgnd" d="M 432 322 H 520 V 640"/>
+
+  <!-- ================= Sense divider from Charger B ================= -->
+  <!-- +5V out of charger B -->
+  <path class="w5v" d="M 432 502 H 470"/>
+  <!-- R1 (top, 10k) -->
+  <rect x="470" y="491" width="66" height="22" rx="2" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="503" y="506" class="mono" text-anchor="middle" fill="#7b241c">R1 10k</text>
+  <!-- wire R1 -> node -->
+  <path class="wsig" d="M 536 502 H 600"/>
+  <!-- node -->
+  <circle cx="600" cy="502" r="4" fill="#1e6fe0"/>
+  <text x="600" y="484" class="mono" text-anchor="middle" fill="#1e6fe0">SENSE node</text>
+  <!-- node -> GPIO3 -->
+  <path class="wsig" d="M 600 502 V 456 H 772"/>
+  <!-- R2 (bottom, 15k) vertical -->
+  <path class="wsig" d="M 600 502 V 540"/>
+  <rect x="589" y="540" width="22" height="60" rx="2" fill="#fff" stroke="#1e6fe0" stroke-width="2"/>
+  <text x="640" y="574" class="mono" fill="#1e6fe0">R2 15k</text>
+  <path class="wgnd" d="M 600 600 V 640"/>
+  <!-- C1 optional parallel -->
+  <path class="wsig" d="M 600 502 H 690 V 552" opacity="0.8"/>
+  <line x1="678" y1="552" x2="702" y2="552" stroke="#1e6fe0" stroke-width="2.5"/>
+  <line x1="678" y1="560" x2="702" y2="560" stroke="#1e6fe0" stroke-width="2.5"/>
+  <path class="wgnd" d="M 690 560 V 640" opacity="0.8"/>
+  <text x="712" y="559" class="mono sm" fill="#6b7a8d">C1 100nF (opt)</text>
+  <!-- Charger B GND to rail -->
+  <path class="wgnd" d="M 432 532 H 555 V 640"/>
+
+  <!-- ESP32 GND to rail -->
+  <path class="wgnd" d="M 772 414 H 740 V 640"/>
+
+  <!-- ================= COMMON GROUND RAIL ================= -->
+  <path class="wgnd" d="M 500 640 H 772" stroke-width="4"/>
+  <path d="M 636 640 v 12 M 628 652 h 16 M 631 657 h 10 M 634 662 h 4" class="wgnd"/>
+  <text x="636" y="686" class="h" text-anchor="middle" fill="#111">COMMON GROUND — tie every ground here</text>
+
+  <!-- sense annotation -->
+  <rect x="470" y="330" width="250" height="52" rx="6" fill="#eef6ee" stroke="#2e7d32"/>
+  <text x="482" y="350" class="sm" fill="#1b5e20" font-weight="700">SENSE pin:</text>
+  <text x="482" y="366" class="sm" fill="#1b5e20">mains present → ≈3.0 V (HIGH)</text>
+  <text x="482" y="380" class="sm" fill="#1b5e20">mains lost → 0 V (LOW) = outage</text>
+
+  <!-- optional LiPo note -->
+  <rect x="30" y="612" width="300" height="80" rx="8" fill="#fff8ec" stroke="#b8860b" stroke-dasharray="5 4"/>
+  <text x="44" y="632" class="h" fill="#7a5b00">Optional: ride out very long outages</text>
+  <text x="44" y="650" class="sm" fill="#7a5b00">Add a 1S LiPo + TP4056 (load-sharing) in line</text>
+  <text x="44" y="665" class="sm" fill="#7a5b00">with Charger A. The ESP32 then outlives the UPS</text>
+  <text x="44" y="680" class="sm" fill="#7a5b00">and still logs the exact restore time.</text>
+
+  <!-- legend -->
+  <g transform="translate(840,600)">
+    <rect x="0" y="0" width="190" height="92" rx="6" fill="#f4f7fb" stroke="#34506e"/>
+    <text x="12" y="20" class="h ink">Legend</text>
+    <line x1="12" y1="36" x2="40" y2="36" class="w5v"/><text x="48" y="40" class="sm ink">+5 V power</text>
+    <line x1="12" y1="56" x2="40" y2="56" class="wsig"/><text x="48" y="60" class="sm ink">sense signal</text>
+    <line x1="12" y1="76" x2="40" y2="76" class="wgnd"/><text x="48" y="80" class="sm ink">ground</text>
+  </g>
+</svg>
